@@ -1,19 +1,19 @@
-{% set version = "5.15.11" %}
-{% set sip_version = "6.10.0" %}
+{% set version = "5.15.12" %}
+{% set sip_version = "12.20.1" %}
 
 package:
   name: pyqtwebkit
   version: {{ version }}
 
 source:
-  - url: https://pypi.org/packages/source/P/PyQt{{ version[0] }}/PyQt{{ version[0] }}-{{ version }}.tar.gz
-    sha256: fda45743ebb4a27b4b1a51c6d8ef455c4c1b5d610c90d2934c7802b5c1557c52
+  - url: https://files.pythonhosted.org/packages/source/P/PyQt{{ version[0] }}/pyqt{{ version[0] }}-{{ version }}.tar.gz
+    sha256: e91b0e96f8efbf93b1f6ea18b354e453aab2b969d975da35440f3a79a11b46f8
     folder: pyqt
     patches:
       - remove-deleted-xkb-keys.patch
 
 build:
-  number: 1
+  number: 0
 
 requirements:
   build:
@@ -24,13 +24,13 @@ requirements:
     - python                                 # [build_platform != target_platform]
     - cross-python_{{ target_platform }}     # [build_platform != target_platform]
     - pyqt-builder                           # [build_platform != target_platform]
-    - sip {{ sip_version }}                  # [build_platform != target_platform]
+    - pyqt5-sip {{ sip_version }}            # [build_platform != target_platform]
     - make
   host:
     - python
     - setuptools
     - pip
-    - sip {{ sip_version }}                  # [build_platform == target_platform]
+    - pyqt5-sip {{ sip_version }}            # [build_platform == target_platform]
     - toml
     - pyqt-builder                           # [build_platform == target_platform]
     - packaging
