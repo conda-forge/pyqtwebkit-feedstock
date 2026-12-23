@@ -1,5 +1,4 @@
 {% set version = "5.15.12" %}
-{% set sip_version = "12.20.1" %}
 
 package:
   name: pyqtwebkit
@@ -24,13 +23,13 @@ requirements:
     - python                                 # [build_platform != target_platform]
     - cross-python_{{ target_platform }}     # [build_platform != target_platform]
     - pyqt-builder                           # [build_platform != target_platform]
-    - pyqt5-sip {{ sip_version }}            # [build_platform != target_platform]
+    - pyqt5-sip                              # [build_platform != target_platform]
     - make
   host:
     - python
     - setuptools
     - pip
-    - pyqt5-sip {{ sip_version }}            # [build_platform == target_platform]
+    - pyqt5-sip                              # [build_platform == target_platform]
     - toml
     - pyqt-builder                           # [build_platform == target_platform]
     - packaging
