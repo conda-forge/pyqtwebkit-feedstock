@@ -1,5 +1,5 @@
 {% set version = "5.15.12" %}
-{% set sip_version = "6.10.0" %}
+{% set sip_version = "12.20.1" %}
 
 package:
   name: pyqtwebkit
