@@ -1,4 +1,4 @@
-{% set version = "5.15.11" %}
+{% set version = "5.15.13" %}
 {% set sip_version = "6.10.0" %}
 
 package:
@@ -6,14 +6,14 @@ package:
   version: {{ version }}
 
 source:
-  - url: https://pypi.org/packages/source/P/PyQt{{ version[0] }}/PyQt{{ version[0] }}-{{ version }}.tar.gz
-    sha256: fda45743ebb4a27b4b1a51c6d8ef455c4c1b5d610c90d2934c7802b5c1557c52
+  - url: https://files.pythonhosted.org/packages/source/P/PyQt{{ version[0] }}/pyqt{{ version[0] }}-{{ version }}.tar.gz
+    sha256: 8a39f40d294488a9ad1d0a482f92a6a581a444ae5c746ef07fe4c27d51052a5f
     folder: pyqt
     patches:
       - remove-deleted-xkb-keys.patch
 
 build:
-  number: 1
+  number: 0
 
 requirements:
   build:
